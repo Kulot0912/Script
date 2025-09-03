@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+            <button id="saveBtn">Save Data</button>
+        <script>
+        const scriptURL = "https://script.google.com/macros/s/AKfycby6fbv1eJCq1RNkMweyhhAKkFkftvrkTH4l-PnINJmoMNhF78LgqQu05AkrhB1mPTIV/exec"; 
+
+        document.getElementById("saveBtn").addEventListener("click", () => {
+            const payload = { name: "Brian solonia", score: 87 };
+
+            fetch(scriptURL, {
+            method: "POST",
+            body: JSON.stringify(payload)
+            })
+            .then(res => res.text())
+            .then(msg => alert(msg))
+            .catch(err => console.error("Error:", err));
+        });
+        </script>
+
+</body>
+</html>
